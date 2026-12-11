@@ -1,0 +1,1118 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>El mundo maravilloso de Guillermo y Joselyn</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+            hand: ['"Caveat"', 'cursive'],
+          },
+          colors: {
+            cream: '#FAF6F0',
+            sand: '#F2EAE0',
+            terracotta: '#C86D51',
+            terracottaDark: '#A8543B',
+            sage: '#7A8C74',
+            ink: '#2C2520',
+            muted: '#6E6359',
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      background-color: #FAF6F0;
+      color: #2C2520;
+      background-image: radial-gradient(#E5DDD2 1px, transparent 1px);
+      background-size: 24px 24px;
+    }
+    .polaroid {
+      background: #FFFFFF;
+      padding: 12px 12px 34px 12px;
+      box-shadow: 0 12px 30px -8px rgba(44, 37, 32, 0.14), 0 4px 10px -2px rgba(44, 37, 32, 0.06);
+      border: 1px solid rgba(44, 37, 32, 0.06);
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease;
+    }
+    .polaroid:hover {
+      transform: translateY(-6px) rotate(0deg) scale(1.02) !important;
+      box-shadow: 0 20px 38px -10px rgba(44, 37, 32, 0.22);
+      z-index: 20;
+    }
+    .glass-nav {
+      background: rgba(250, 246, 240, 0.88);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+    }
+    .editable-active [data-editable] {
+      outline: 2px dashed rgba(200, 109, 81, 0.55);
+      outline-offset: 4px;
+      border-radius: 6px;
+      cursor: text;
+      background-color: rgba(255, 255, 255, 0.45);
+      transition: all 0.2s ease;
+    }
+    .editable-active [data-editable]:focus {
+      outline: 2px solid #C86D51;
+      background-color: #FFFFFF;
+    }
+    .custom-scroll::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    .custom-scroll::-webkit-scrollbar-track {
+      background: #F2EAE0;
+      border-radius: 99px;
+    }
+    .custom-scroll::-webkit-scrollbar-thumb {
+      background: #C86D51;
+      border-radius: 99px;
+    }
+  </style>
+</head>
+<body class="font-sans antialiased selection:bg-terracotta/20 selection:text-terracottaDark">
+
+  <!-- Barra de Navegación Superior -->
+  <header class="sticky top-0 z-40 glass-nav border-b border-ink/10">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-2">
+      <a href="#inicio" class="flex items-center gap-2.5 group shrink-0">
+        <span class="w-9 h-9 rounded-full bg-terracotta text-white flex items-center justify-center shadow-sm group-hover:scale-105 transition">
+          <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+        </span>
+        <div class="flex flex-col leading-none">
+          <span class="font-serif text-xl font-bold tracking-tight text-ink">G &amp; J</span>
+          <span id="onlineBadge" class="hidden items-center gap-1 text-[11px] font-semibold text-sage mt-0.5">
+            <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
+            Online
+          </span>
+        </div>
+      </a>
+
+      <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-muted">
+        <a href="#historia" class="hover:text-terracotta transition">Nuestra Historia</a>
+        <a href="#album" class="hover:text-terracotta transition">Álbum &amp; Diario</a>
+        <a href="#capsula" class="hover:text-terracotta transition">Cartas a Nuestra Hija</a>
+      </nav>
+
+      <div class="flex items-center gap-2 sm:gap-2.5">
+        <!-- Botón de Google / Sincronización -->
+        <button id="googleAuthBtn" onclick="handleGoogleAuthClick()" title="Conectar con Google para respaldar en la nube" class="inline-flex items-center gap-2 bg-white hover:bg-sand/70 text-ink border border-ink/15 text-xs sm:text-sm font-medium px-3 py-2 rounded-full transition shadow-sm">
+          <svg id="googleLogoSvg" class="w-4 h-4 shrink-0" viewBox="0 0 24 24">
+            <path fill="#4285F4" d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.665-5.17 3.665-9.17z"/>
+            <path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.05c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.11-6.72-4.96H1.29v3.14C3.26 21.3 7.31 24 12 24z"/>
+            <path fill="#FBBC05" d="M5.28 14.24c-.24-.72-.38-1.49-.38-2.24s.14-1.52.38-2.24V6.62H1.29C.47 8.24 0 10.06 0 12s.47 3.76 1.29 5.38l3.99-3.14z"/>
+            <path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.99 3.14c.95-2.85 3.6-4.96 6.72-4.96z"/>
+          </svg>
+          <img id="userAvatarImg" src="" alt="Usuario" class="hidden w-5 h-5 rounded-full object-cover border border-ink/10" />
+          <span id="googleAuthLabel" class="hidden sm:inline">Conectar</span>
+        </button>
+
+        <!-- Botón Lápiz de Edición de Textos -->
+        <button id="toggleEditModeBtn" onclick="toggleTextEditMode()" title="Editar cualquier texto de la página" class="inline-flex items-center gap-1.5 bg-sand hover:bg-terracotta/15 text-ink border border-ink/10 text-xs sm:text-sm font-medium p-2.5 sm:px-3.5 sm:py-2 rounded-full transition">
+          <svg class="w-4 h-4 text-terracotta" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z"/></svg>
+          <span id="editModeLabel" class="hidden sm:inline">Editar Textos</span>
+        </button>
+
+        <!-- Botón Nuevo Recuerdo -->
+        <button onclick="openNewEntryModal()" class="inline-flex items-center gap-1.5 bg-terracotta hover:bg-terracottaDark text-white text-xs sm:text-sm font-medium px-3.5 sm:px-4 py-2 rounded-full shadow-sm transition transform active:scale-95">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"/></svg>
+          <span>Nuevo Recuerdo</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Banner aviso modo edición -->
+    <div id="editModeBanner" class="hidden bg-ink text-cream text-xs py-2 px-4 text-center">
+      <span>Modo edición activo: haz clic sobre cualquier texto de la página para cambiarlo. Se guarda automáticamente.</span>
+      <button onclick="toggleTextEditMode()" class="ml-3 underline font-semibold text-terracotta hover:text-white">Terminar edición</button>
+    </div>
+  </header>
+
+  <!-- Portada / Hero Principal -->
+  <section id="inicio" class="relative overflow-hidden pt-10 pb-16 sm:pt-16 sm:pb-24">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 text-center">
+      <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-sand border border-ink/10 text-xs sm:text-sm font-medium text-muted mb-6">
+        <span class="w-2 h-2 rounded-full bg-terracotta"></span>
+        <span data-editable="heroBadge">Nuestro Diario &amp; Álbum Familiar</span>
+      </div>
+
+      <h1 data-editable="heroTitle" class="font-serif text-4xl sm:text-6xl md:text-7xl font-bold text-ink leading-[1.08] tracking-tight max-w-4xl mx-auto">
+        El mundo maravilloso de <span class="italic text-terracotta font-semibold">Guillermo y Joselyn</span>
+      </h1>
+
+      <p data-editable="heroSubtitle" class="mt-6 text-base sm:text-xl text-muted max-w-2xl mx-auto leading-relaxed font-normal">
+        Unos jóvenes padres adultos que, con <strong class="text-ink font-semibold">+10 años de conocerse</strong>, siguen eligiéndose todos los días y ahora caminan de la mano junto a una hija que llegó para cambiar su manera de ver la vida y vivirla.
+      </p>
+
+      <!-- Collage de 3 Polaroids Editables -->
+      <div class="mt-12 sm:mt-14 grid grid-cols-1 sm:grid-cols-3 gap-6 sm:gap-5 max-w-4xl mx-auto items-center px-2">
+        <!-- Polaroid 1 -->
+        <div onclick="openHeroCardModal(0)" class="polaroid rounded-sm sm:-rotate-3 cursor-pointer group relative text-left">
+          <div class="aspect-[4/3] overflow-hidden bg-sand rounded-xs relative">
+            <img id="heroCardImg0" src="https://images.unsplash.com/photo-1516589178581-6cd7833ae3b2?auto=format&fit=crop&w=800&q=80" alt="Recuerdo 1" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" />
+            <div class="absolute inset-0 bg-ink/35 opacity-0 group-hover:opacity-100 transition flex items-center justify-center">
+              <span class="bg-white/95 text-ink text-xs font-semibold px-3 py-1.5 rounded-full shadow">Editar foto y nota</span>
+            </div>
+          </div>
+          <p id="heroCardCaption0" class="font-hand text-2xl text-center text-ink mt-3">+10 años escribiendo nuestra historia</p>
+        </div>
+
+        <!-- Polaroid 2 (Central destacada) -->
+        <div onclick="openHeroCardModal(1)" class="polaroid rounded-sm sm:scale-105 z-10 cursor-pointer group relative text-left">
+          <div class="aspect-[4/3] overflow-hidden bg-sand rounded-xs relative">
+            <img id="heroCardImg1" src="https://images.unsplash.com/photo-1519689680058-324335c77eba?auto=format&fit=crop&w=800&q=80" alt="Recuerdo 2" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" />
+            <div class="absolute inset-0 bg-ink/35 opacity-0 group-hover:opacity-100 transition flex items-center justify-center">
+              <span class="bg-white/95 text-ink text-xs font-semibold px-3 py-1.5 rounded-full shadow">Editar foto y nota</span>
+            </div>
+          </div>
+          <p id="heroCardCaption1" class="font-hand text-2xl text-center text-terracotta mt-3">Nuestra hija: nuestra nueva forma de vivir</p>
+        </div>
+
+        <!-- Polaroid 3 -->
+        <div onclick="openHeroCardModal(2)" class="polaroid rounded-sm sm:rotate-3 cursor-pointer group relative text-left">
+          <div class="aspect-[4/3] overflow-hidden bg-sand rounded-xs relative">
+            <img id="heroCardImg2" src="https://images.unsplash.com/photo-1511895426328-dc8714191300?auto=format&fit=crop&w=800&q=80" alt="Recuerdo 3" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" />
+            <div class="absolute inset-0 bg-ink/35 opacity-0 group-hover:opacity-100 transition flex items-center justify-center">
+              <span class="bg-white/95 text-ink text-xs font-semibold px-3 py-1.5 rounded-full shadow">Editar foto y nota</span>
+            </div>
+          </div>
+          <p id="heroCardCaption2" class="font-hand text-2xl text-center text-ink mt-3">Jóvenes papás, equipo para toda la vida</p>
+        </div>
+      </div>
+      <p class="mt-4 text-xs text-muted">Toca cualquiera de las 3 fotografías de portada para cambiar su imagen o texto</p>
+    </div>
+  </section>
+
+  <!-- Sección Nuestra Historia (3 Capítulos con Íconos Editables) -->
+  <section id="historia" class="py-14 bg-sand/70 border-y border-ink/10">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6">
+      <div class="text-center max-w-2xl mx-auto mb-10">
+        <span data-editable="storyEyebrow" class="text-xs uppercase tracking-[0.2em] text-terracotta font-semibold">Los capítulos de nuestra vida</span>
+        <h2 data-editable="storyTitle" class="font-serif text-3xl sm:text-4xl font-bold text-ink mt-2">De conocernos hace más de una década a ser tres</h2>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <!-- Capítulo 1 -->
+        <div class="bg-cream p-6 rounded-2xl border border-ink/10 shadow-sm">
+          <button onclick="cycleMilestoneIcon(0)" title="Toca para cambiar ícono" class="w-12 h-12 rounded-xl bg-terracotta/10 hover:bg-terracotta/20 text-terracotta flex items-center justify-center mb-4 transition">
+            <span id="milestoneIcon0" class="w-6 h-6 flex items-center justify-center"></span>
+          </button>
+          <span data-editable="m1Tag" class="inline-block text-xs font-semibold text-terracotta bg-terracotta/10 px-2.5 py-0.5 rounded-full mb-2">+10 Años Atrás</span>
+          <h3 data-editable="m1Title" class="font-serif text-2xl font-bold text-ink">Donde todo comenzó</h3>
+          <p data-editable="m1Desc" class="mt-2 text-sm text-muted leading-relaxed">
+            Más de una década de risas, aprendizajes, pláticas eternas y crecer lado a lado hasta convertirnos en los adultos que somos hoy.
+          </p>
+        </div>
+
+        <!-- Capítulo 2 -->
+        <div class="bg-cream p-6 rounded-2xl border border-ink/10 shadow-sm">
+          <button onclick="cycleMilestoneIcon(1)" title="Toca para cambiar ícono" class="w-12 h-12 rounded-xl bg-sage/15 hover:bg-sage/25 text-sage flex items-center justify-center mb-4 transition">
+            <span id="milestoneIcon1" class="w-6 h-6 flex items-center justify-center"></span>
+          </button>
+          <span data-editable="m2Tag" class="inline-block text-xs font-semibold text-sage bg-sage/15 px-2.5 py-0.5 rounded-full mb-2">Complicidad Real</span>
+          <h3 data-editable="m2Title" class="font-serif text-2xl font-bold text-ink">Jóvenes padres, equipo invencible</h3>
+          <p data-editable="m2Desc" class="mt-2 text-sm text-muted leading-relaxed">
+            Afrontando la vida adulta con energía, amor y la certeza de que cualquier reto es más ligero cuando lo enfrentamos juntos.
+          </p>
+        </div>
+
+        <!-- Capítulo 3 -->
+        <div class="bg-cream p-6 rounded-2xl border border-ink/10 shadow-sm">
+          <button onclick="cycleMilestoneIcon(2)" title="Toca para cambiar ícono" class="w-12 h-12 rounded-xl bg-terracotta/10 hover:bg-terracotta/20 text-terracotta flex items-center justify-center mb-4 transition">
+            <span id="milestoneIcon2" class="w-6 h-6 flex items-center justify-center"></span>
+          </button>
+          <span data-editable="m3Tag" class="inline-block text-xs font-semibold text-terracotta bg-terracotta/10 px-2.5 py-0.5 rounded-full mb-2">Nuestra Revolución</span>
+          <h3 data-editable="m3Title" class="font-serif text-2xl font-bold text-ink">La llegada de nuestra hija</h3>
+          <p data-editable="m3Desc" class="mt-2 text-sm text-muted leading-relaxed">
+            Ella transformó nuestras prioridades, llenó de magia cada rincón y nos enseñó una nueva forma de mirar y vivir el mundo.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Álbum de Fotos y Diario -->
+  <section id="album" class="py-16">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-8">
+        <div>
+          <span data-editable="albumEyebrow" class="text-xs uppercase tracking-[0.2em] text-terracotta font-semibold">Memorias Guardadas</span>
+          <h2 data-editable="albumTitle" class="font-serif text-3xl sm:text-5xl font-bold text-ink mt-1">Nuestro Álbum &amp; Diario</h2>
+        </div>
+
+        <!-- Buscador -->
+        <div class="relative w-full md:w-72">
+          <input type="text" id="searchInput" oninput="renderMemories()" placeholder="Buscar recuerdo o fecha..." class="w-full pl-10 pr-4 py-2.5 rounded-full bg-white border border-ink/15 text-sm focus:outline-none focus:border-terracotta transition" />
+          <svg class="w-4 h-4 text-muted absolute left-3.5 top-3" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11a6 6 0 11-12 0 6 6 0 0112 0z"/></svg>
+        </div>
+      </div>
+
+      <!-- Filtros de Categorías Dinámicos -->
+      <div id="categoryFilterBar" class="flex items-center gap-2 overflow-x-auto pb-3 mb-8 custom-scroll"></div>
+
+      <!-- Cuadrícula de Entradas -->
+      <div id="memoriesGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7"></div>
+
+      <div id="emptyState" class="hidden text-center py-16 bg-white/60 rounded-3xl border border-dashed border-ink/20">
+        <p class="font-serif text-2xl text-ink">Aún no hay recuerdos en esta sección</p>
+        <p class="text-sm text-muted mt-1">Guarda su primera fotografía o anécdota haciendo clic en "+ Nuevo Recuerdo".</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Cápsula del Tiempo: Cartas para Nuestra Hija -->
+  <section id="capsula" class="py-16 bg-ink text-cream">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6">
+      <div class="text-center max-w-2xl mx-auto mb-12">
+        <span data-editable="capsuleEyebrow" class="text-xs uppercase tracking-[0.2em] text-terracotta font-semibold">Para cuando crezcas</span>
+        <h2 data-editable="capsuleTitle" class="font-serif text-3xl sm:text-5xl font-bold mt-2">Cartas para Nuestra Hija</h2>
+        <p data-editable="capsuleSubtitle" class="text-cream/75 text-sm sm:text-base mt-3">
+          Palabras escritas hoy por mamá y papá para que algún día leas cuánto te amamos desde el primer instante.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+        <!-- Carta de Guillermo -->
+        <div class="bg-cream text-ink p-7 sm:p-8 rounded-2xl shadow-xl relative">
+          <div class="flex items-center justify-between mb-4">
+            <span class="text-xs font-bold uppercase tracking-wider text-terracotta">De Papá (Guillermo)</span>
+            <button onclick="saveLetters()" class="text-xs bg-sand hover:bg-terracotta hover:text-white text-ink px-3 py-1 rounded-full transition font-medium">Guardar carta</button>
+          </div>
+          <textarea id="letterGuillermo" rows="6" class="w-full bg-transparent border-0 focus:ring-0 font-serif text-lg leading-relaxed text-ink resize-none p-0" placeholder="Escribe aquí tu carta para ella...">Hija mía, cuando tu mamá y yo llevábamos más de diez años juntos creíamos que ya conocíamos las mejores partes de la vida, hasta que llegaste tú. Nos cambiaste la mirada, nos diste un propósito infinito y nos hiciste descubrir el amor más puro que existe. Siempre estaremos aquí para impulsarte y cuidarte.</textarea>
+          <p class="font-hand text-2xl text-terracotta mt-3 text-right">— Con todo mi amor, Papá</p>
+        </div>
+
+        <!-- Carta de Joselyn -->
+        <div class="bg-cream text-ink p-7 sm:p-8 rounded-2xl shadow-xl relative">
+          <div class="flex items-center justify-between mb-4">
+            <span class="text-xs font-bold uppercase tracking-wider text-sage">De Mamá (Joselyn)</span>
+            <button onclick="saveLetters()" class="text-xs bg-sand hover:bg-sage hover:text-white text-ink px-3 py-1 rounded-full transition font-medium">Guardar carta</button>
+          </div>
+          <textarea id="letterJoselyn" rows="6" class="w-full bg-transparent border-0 focus:ring-0 font-serif text-lg leading-relaxed text-ink resize-none p-0" placeholder="Escribe aquí tu carta para ella...">Mi niña hermosa, verte crecer junto a tu papá es el regalo más grande de mi vida. Somos jóvenes, seguimos aprendiendo cada día, pero si algo tenemos claro desde el primer momento es que eres nuestro mundo entero. Que nunca te falten motivos para sonreír y soñar en grande.</textarea>
+          <p class="font-hand text-2xl text-sage mt-3 text-right">— Tu mamá que te ama, Joselyn</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Pie de Página -->
+  <footer class="py-10 text-center text-sm text-muted border-t border-ink/10">
+    <p data-editable="footerMain" class="font-serif text-xl text-ink font-semibold">El mundo maravilloso de Guillermo y Joselyn</p>
+    <p data-editable="footerSub" class="mt-1 text-xs">+10 años juntos • Jóvenes papás • Una historia que apenas comienza</p>
+  </footer>
+
+  <!-- MODAL 1: Editar Polaroids de Portada -->
+  <div id="heroCardModal" class="hidden fixed inset-0 z-50 bg-ink/60 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-cream border border-ink/15 rounded-3xl max-w-md w-full p-6 shadow-2xl">
+      <div class="flex items-center justify-between mb-4">
+        <h3 class="font-serif text-2xl font-bold text-ink">Editar foto de portada</h3>
+        <button onclick="closeHeroCardModal()" class="w-8 h-8 rounded-full bg-sand hover:bg-ink/10 flex items-center justify-center text-ink">✕</button>
+      </div>
+
+      <div class="space-y-4">
+        <div>
+          <label class="block text-xs font-semibold uppercase tracking-wider text-muted mb-1.5">Subir nueva foto</label>
+          <input type="file" id="heroCardFileInput" accept="image/*" onchange="handleHeroFileUpload(event)" class="block w-full text-xs text-muted file:mr-3 file:py-2 file:px-4 file:rounded-full file:border-0 file:text-xs file:font-semibold file:bg-terracotta file:text-white hover:file:bg-terracottaDark cursor-pointer" />
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold uppercase tracking-wider text-muted mb-1.5">O pegar enlace (URL) de imagen</label>
+          <input type="url" id="heroCardUrlInput" placeholder="https://..." class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-ink/15 text-sm focus:outline-none focus:border-terracotta" />
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold uppercase tracking-wider text-muted mb-1.5">Nota escrita a mano</label>
+          <input type="text" id="heroCardTextInput" class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-ink/15 font-hand text-2xl text-ink focus:outline-none focus:border-terracotta" />
+        </div>
+
+        <div class="flex justify-end gap-2 pt-2">
+          <button onclick="closeHeroCardModal()" class="px-4 py-2 rounded-full text-sm font-medium text-muted hover:bg-sand transition">Cancelar</button>
+          <button onclick="saveHeroCardEdit()" class="px-5 py-2 rounded-full text-sm font-semibold bg-terracotta hover:bg-terracottaDark text-white shadow-sm transition">Guardar cambios</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 2: Crear o Editar Recuerdo del Álbum -->
+  <div id="entryModal" class="hidden fixed inset-0 z-50 bg-ink/60 backdrop-blur-xs flex items-center justify-center p-4 overflow-y-auto">
+    <div class="bg-cream border border-ink/15 rounded-3xl max-w-lg w-full p-6 sm:p-7 shadow-2xl my-8">
+      <div class="flex items-center justify-between mb-5">
+        <h3 id="entryModalHeading" class="font-serif text-2xl sm:text-3xl font-bold text-ink">Nuevo Recuerdo</h3>
+        <button onclick="closeEntryModal()" class="w-8 h-8 rounded-full bg-sand hover:bg-ink/10 flex items-center justify-center text-ink">✕</button>
+      </div>
+
+      <form id="entryForm" onsubmit="saveMemoryEntry(event)" class="space-y-4">
+        <input type="hidden" id="entryId" />
+
+        <!-- Fotografía -->
+        <div>
+          <label class="block text-xs font-semibold uppercase tracking-wider text-muted mb-1.5">Fotografía del momento</label>
+          <div id="entryPreviewWrap" class="hidden mb-2.5 relative rounded-2xl overflow-hidden aspect-[16/10] bg-sand border border-ink/10">
+            <img id="entryPreviewImg" src="" alt="Vista previa" class="w-full h-full object-cover" />
+          </div>
+          <input type="file" id="entryFileInput" accept="image/*" onchange="handleEntryFileUpload(event)" class="block w-full text-xs text-muted file:mr-3 file:py-2 file:px-4 file:rounded-full file:border-0 file:text-xs file:font-semibold file:bg-terracotta file:text-white hover:file:bg-terracottaDark cursor-pointer" />
+          <input type="url" id="entryUrlInput" oninput="previewEntryUrl(this.value)" placeholder="O pega aquí el enlace de la foto..." class="mt-2 w-full px-3.5 py-2 rounded-xl bg-white border border-ink/15 text-xs focus:outline-none focus:border-terracotta" />
+        </div>
+
+        <!-- Selector de Fecha Integrado (Calendario a Medida) -->
+        <div class="relative">
+          <label class="block text-xs font-semibold uppercase tracking-wider text-muted mb-1.5">Fecha del recuerdo</label>
+          <button type="button" onclick="toggleCustomCalendar()" class="w-full px-4 py-2.5 rounded-xl bg-white border border-ink/15 text-sm text-left flex items-center justify-between hover:border-terracotta transition">
+            <span id="selectedDateDisplay" class="font-medium text-ink">Seleccionar fecha</span>
+            <svg class="w-4 h-4 text-terracotta" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+          </button>
+
+          <!-- Calendario Desplegable Editorial -->
+          <div id="customCalendarPopover" class="hidden mt-2 p-4 rounded-2xl bg-white border border-ink/15 shadow-xl z-30">
+            <div class="flex items-center justify-between mb-3">
+              <button type="button" onclick="changeCalMonth(-1)" class="w-8 h-8 rounded-full bg-sand hover:bg-terracotta/15 text-ink flex items-center justify-center text-sm font-bold">‹</button>
+              <span id="calMonthYearLabel" class="font-serif text-lg font-bold text-ink capitalize"></span>
+              <button type="button" onclick="changeCalMonth(1)" class="w-8 h-8 rounded-full bg-sand hover:bg-terracotta/15 text-ink flex items-center justify-center text-sm font-bold">›</button>
+            </div>
+            <div class="grid grid-cols-7 text-center text-[11px] font-semibold text-muted mb-1">
+              <span>Do</span><span>Lu</span><span>Ma</span><span>Mi</span><span>Ju</span><span>Vi</span><span>Sá</span>
+            </div>
+            <div id="calDaysGrid" class="grid grid-cols-7 gap-1 text-center text-xs"></div>
+          </div>
+        </div>
+
+        <!-- Selector de Categorías con Opción para Agregar -->
+        <div>
+          <div class="flex items-center justify-between mb-1.5">
+            <label class="block text-xs font-semibold uppercase tracking-wider text-muted">Categoría</label>
+            <button type="button" onclick="toggleNewCategoryBox()" class="text-xs font-semibold text-terracotta hover:underline">+ Nueva categoría</button>
+          </div>
+
+          <div id="modalCategoryPills" class="flex flex-wrap gap-2"></div>
+
+          <!-- Caja para crear nueva categoría -->
+          <div id="newCategoryBox" class="hidden mt-2.5 p-3 rounded-xl bg-sand/70 border border-ink/10 flex items-center gap-2">
+            <input type="text" id="newCatEmoji" maxlength="4" value="✨" class="w-12 text-center py-1.5 rounded-lg bg-white border border-ink/15 text-sm" placeholder="✨" />
+            <input type="text" id="newCatName" placeholder="Nombre (ej. Viajes, Cumpleaños)" class="flex-1 px-3 py-1.5 rounded-lg bg-white border border-ink/15 text-xs focus:outline-none focus:border-terracotta" />
+            <button type="button" onclick="addNewCategory()" class="px-3 py-1.5 rounded-lg bg-terracotta text-white text-xs font-semibold hover:bg-terracottaDark">Agregar</button>
+          </div>
+        </div>
+
+        <!-- Título -->
+        <div>
+          <label class="block text-xs font-semibold uppercase tracking-wider text-muted mb-1.5">Título del recuerdo</label>
+          <input type="text" id="entryTitleInput" required placeholder="Ej. Su primera sonrisa frente al mar" class="w-full px-4 py-2.5 rounded-xl bg-white border border-ink/15 text-sm focus:outline-none focus:border-terracotta" />
+        </div>
+
+        <!-- Historia / Descripción -->
+        <div>
+          <label class="block text-xs font-semibold uppercase tracking-wider text-muted mb-1.5">Lo que vivimos y sentimos</label>
+          <textarea id="entryStoryInput" rows="4" required placeholder="Cuenta la historia detrás de esta foto..." class="w-full px-4 py-2.5 rounded-xl bg-white border border-ink/15 text-sm leading-relaxed focus:outline-none focus:border-terracotta"></textarea>
+        </div>
+
+        <div class="flex justify-end gap-2 pt-2">
+          <button type="button" onclick="closeEntryModal()" class="px-4 py-2.5 rounded-full text-sm font-medium text-muted hover:bg-sand transition">Cancelar</button>
+          <button type="submit" class="px-6 py-2.5 rounded-full text-sm font-semibold bg-terracotta hover:bg-terracottaDark text-white shadow-sm transition">Guardar recuerdo</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL 3: Ver Recuerdo Completo (y botón Editar / Eliminar) -->
+  <div id="detailModal" class="hidden fixed inset-0 z-50 bg-ink/70 backdrop-blur-xs flex items-center justify-center p-4 overflow-y-auto">
+    <div class="bg-cream border border-ink/15 rounded-3xl max-w-2xl w-full overflow-hidden shadow-2xl my-8">
+      <div class="relative aspect-[16/10] bg-sand">
+        <img id="detailImg" src="" alt="Recuerdo" class="w-full h-full object-cover" />
+        <button onclick="closeDetailModal()" class="absolute top-4 right-4 w-9 h-9 rounded-full bg-cream/90 hover:bg-white text-ink flex items-center justify-center shadow">✕</button>
+        <span id="detailCatBadge" class="absolute bottom-4 left-4 px-3.5 py-1 rounded-full bg-cream/95 text-ink text-xs font-semibold shadow"></span>
+      </div>
+
+      <div class="p-6 sm:p-8">
+        <p id="detailDate" class="text-xs font-semibold uppercase tracking-wider text-terracotta"></p>
+        <h3 id="detailTitle" class="font-serif text-3xl sm:text-4xl font-bold text-ink mt-1"></h3>
+        <p id="detailStory" class="mt-4 text-base text-muted leading-relaxed whitespace-pre-line"></p>
+
+        <div class="mt-8 pt-5 border-t border-ink/10 flex flex-wrap items-center justify-between gap-3">
+          <button id="deleteMemoryBtn" class="text-xs font-semibold text-red-600 hover:text-red-700 px-3.5 py-2 rounded-full hover:bg-red-50 transition">
+            Eliminar recuerdo
+          </button>
+          <button id="editMemoryBtn" class="inline-flex items-center gap-2 bg-terracotta hover:bg-terracottaDark text-white text-sm font-semibold px-5 py-2.5 rounded-full shadow-sm transition">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z"/></svg>
+            <span>Editar entrada</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast de Notificación -->
+  <div id="toast" class="fixed bottom-5 right-5 z-50 bg-ink text-cream text-xs sm:text-sm px-4 py-3 rounded-2xl shadow-xl transform translate-y-20 opacity-0 transition-all duration-300 pointer-events-none"></div>
+
+  <!-- Firebase SDK + Lógica Principal -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-app.js";
+    import { getAuth, GoogleAuthProvider, signInWithPopup, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-auth.js";
+    import { getFirestore, doc, setDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-firestore.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyCPVV5muNGeRnZmGID1-xGl7UVbt6iep0w",
+      authDomain: "album-digital-g-j-y.firebaseapp.com",
+      projectId: "album-digital-g-j-y",
+      storageBucket: "album-digital-g-j-y.firebasestorage.app",
+      messagingSenderId: "96088277933",
+      appId: "1:96088277933:web:12dfe160cb3efb93c3d724",
+      measurementId: "G-J321XQQCRV"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const db = getFirestore(app);
+    const provider = new GoogleAuthProvider();
+    const SHARED_DOC_REF = doc(db, "diario_compartido", "guillermo_y_joselyn");
+
+    let currentUser = null;
+    let unsubscribeSnapshot = null;
+
+    // Estado por defecto
+    const defaultData = {
+      texts: {},
+      heroCards: [
+        {
+          img: "https://images.unsplash.com/photo-1516589178581-6cd7833ae3b2?auto=format&fit=crop&w=800&q=80",
+          caption: "+10 años escribiendo nuestra historia"
+        },
+        {
+          img: "https://images.unsplash.com/photo-1519689680058-324335c77eba?auto=format&fit=crop&w=800&q=80",
+          caption: "Nuestra hija: nuestra nueva forma de vivir"
+        },
+        {
+          img: "https://images.unsplash.com/photo-1511895426328-dc8714191300?auto=format&fit=crop&w=800&q=80",
+          caption: "Jóvenes papás, equipo para toda la vida"
+        }
+      ],
+      milestoneIcons: [0, 1, 2],
+      categories: [
+        { id: "nosotros", name: "Nosotros", emoji: "❤️" },
+        { id: "hija", name: "Nuestra Hija", emoji: "👶" },
+        { id: "aventuras", name: "Aventuras", emoji: "✨" },
+        { id: "dia", name: "Día a Día", emoji: "☕" }
+      ],
+      memories: [
+        {
+          id: "mem-1",
+          title: "Nuestra primera escapada siendo tres",
+          date: "2026-02-14",
+          category: "aventuras",
+          img: "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=900&q=80",
+          story: "Empacar ahora lleva el triple de maletas, pero ver tu carita iluminada frente al mar hace que cada esfuerzo valga oro. Guillermo y Joselyn descubriendo el mundo otra vez a través de tus ojos."
+        },
+        {
+          id: "mem-2",
+          title: "Nuestros domingos de café y paseos",
+          date: "2026-01-11",
+          category: "dia",
+          img: "https://images.unsplash.com/photo-1511895426328-dc8714191300?auto=format&fit=crop&w=900&q=80",
+          story: "Nuestras mañanas favoritas ahora empiezan temprano, entre biberones, café caliente y paseos tranquilos viendo cómo descubres cada color y sonido."
+        },
+        {
+          id: "mem-3",
+          title: "Más de diez años mirándonos igual",
+          date: "2025-11-20",
+          category: "nosotros",
+          img: "https://images.unsplash.com/photo-1529634806980-85c3dd6d34ac?auto=format&fit=crop&w=900&q=80",
+          story: "Pasaron más de diez años desde que nos conocimos y seguimos riéndonos de las mismas bromas, ahora con el mejor regalo de nuestras vidas en brazos."
+        }
+      ],
+      letters: {
+        guillermo: "Hija mía, cuando tu mamá y yo llevábamos más de diez años juntos creíamos que ya conocíamos las mejores partes de la vida, hasta que llegaste tú. Nos cambiaste la mirada, nos diste un propósito infinito y nos hiciste descubrir el amor más puro que existe. Siempre estaremos aquí para impulsarte y cuidarte.",
+        joselyn: "Mi niña hermosa, verte crecer junto a tu papá es el regalo más grande de mi vida. Somos jóvenes, seguimos aprendiendo cada día, pero si algo tenemos claro desde el primer momento es que eres nuestro mundo entero. Que nunca te falten motivos para sonreír y soñar en grande."
+      }
+    };
+
+    const milestoneSvgBank = [
+      `<svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z"/></svg>`,
+      `<svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/></svg>`,
+      `<svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/></svg>`,
+      `<svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg>`,
+      `<svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M11.049 2.927c.3-.921 1.603-.921 1.902 0l1.519 4.674a1 1 0 00.95.69h4.915c.969 0 1.371 1.24.588 1.81l-3.976 2.888a1 1 0 00-.363 1.118l1.518 4.674c.3.922-.755 1.688-1.538 1.118l-3.976-2.888a1 1 0 00-1.176 0l-3.976 2.888c-.783.57-1.838-.197-1.538-1.118l1.518-4.674a1 1 0 00-.363-1.118l-3.976-2.888c-.784-.57-.38-1.81.588-1.81h4.914a1 1 0 00.951-.69l1.519-4.674z"/></svg>`
+    ];
+
+    let appState = loadLocalState();
+    let activeCategoryFilter = "all";
+    let selectedModalCategory = "nosotros";
+    let selectedModalDate = new Date().toISOString().split("T")[0];
+    let calViewYear = new Date().getFullYear();
+    let calViewMonth = new Date().getMonth();
+    let editingHeroIdx = 0;
+    let tempHeroImage = "";
+    let tempEntryImage = "";
+    let textEditMode = false;
+
+    function loadLocalState() {
+      try {
+        const raw = localStorage.getItem("gj_diario_v3");
+        if (!raw) return structuredClone(defaultData);
+        const parsed = JSON.parse(raw);
+        return {
+          ...structuredClone(defaultData),
+          ...parsed,
+          texts: { ...defaultData.texts, ...(parsed.texts || {}) },
+          letters: { ...defaultData.letters, ...(parsed.letters || {}) }
+        };
+      } catch {
+        return structuredClone(defaultData);
+      }
+    }
+
+    async function persistState(silent = false) {
+      try {
+        localStorage.setItem("gj_diario_v3", JSON.stringify(appState));
+      } catch (e) {
+        console.warn("LocalStorage lleno:", e);
+      }
+
+      if (currentUser) {
+        try {
+          await setDoc(SHARED_DOC_REF, {
+            ...appState,
+            updatedAt: new Date().toISOString(),
+            updatedBy: currentUser.email || "familia"
+          });
+          if (!silent) showToast("Sincronizado en la nube ☁️");
+        } catch (err) {
+          console.error("Error al sincronizar con Firestore:", err);
+          showToast("Guardado local (revisa permisos de Firestore)");
+        }
+      } else if (!silent) {
+        showToast("Guardado en este dispositivo");
+      }
+    }
+
+    // Compresión de imágenes para caber cómodo en localStorage y Firestore (< 1MB)
+    function compressImageFile(file, maxDim = 900, quality = 0.72) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = (e) => {
+          const img = new Image();
+          img.onload = () => {
+            let { width, height } = img;
+            if (width > maxDim || height > maxDim) {
+              if (width > height) {
+                height = Math.round((height * maxDim) / width);
+                width = maxDim;
+              } else {
+                width = Math.round((width * maxDim) / height);
+                height = maxDim;
+              }
+            }
+            const canvas = document.createElement("canvas");
+            canvas.width = width;
+            canvas.height = height;
+            const ctx = canvas.getContext("2d");
+            ctx.drawImage(img, 0, 0, width, height);
+            resolve(canvas.toDataURL("image/jpeg", quality));
+          };
+          img.onerror = reject;
+          img.src = e.target.result;
+        };
+        reader.onerror = reject;
+        reader.readAsDataURL(file);
+      });
+    }
+
+    // Renderizado general de UI
+    function renderAll() {
+      // Textos editables
+      document.querySelectorAll("[data-editable]").forEach((el) => {
+        const key = el.getAttribute("data-editable");
+        if (appState.texts && appState.texts[key]) {
+          el.innerHTML = appState.texts[key];
+        }
+      });
+
+      // Polaroids de portada
+      appState.heroCards.forEach((card, i) => {
+        const imgEl = document.getElementById(`heroCardImg${i}`);
+        const capEl = document.getElementById(`heroCardCaption${i}`);
+        if (imgEl) imgEl.src = card.img;
+        if (capEl) capEl.textContent = card.caption;
+      });
+
+      // Íconos de capítulos
+      (appState.milestoneIcons || [0, 1, 2]).forEach((iconIdx, slot) => {
+        const box = document.getElementById(`milestoneIcon${slot}`);
+        if (box) box.innerHTML = milestoneSvgBank[iconIdx % milestoneSvgBank.length];
+      });
+
+      // Cartas
+      document.getElementById("letterGuillermo").value = appState.letters.guillermo || "";
+      document.getElementById("letterJoselyn").value = appState.letters.joselyn || "";
+
+      renderCategoryFilterBar();
+      renderMemories();
+    }
+
+    // Autenticación Google
+    onAuthStateChanged(auth, (user) => {
+      currentUser = user;
+      const badge = document.getElementById("onlineBadge");
+      const label = document.getElementById("googleAuthLabel");
+      const avatar = document.getElementById("userAvatarImg");
+      const logoSvg = document.getElementById("googleLogoSvg");
+
+      if (user) {
+        badge.classList.remove("hidden");
+        badge.classList.add("inline-flex");
+        label.textContent = "Conectado";
+        if (user.photoURL) {
+          avatar.src = user.photoURL;
+          avatar.classList.remove("hidden");
+          logoSvg.classList.add("hidden");
+        }
+
+        if (unsubscribeSnapshot) unsubscribeSnapshot();
+        unsubscribeSnapshot = onSnapshot(SHARED_DOC_REF, (snap) => {
+          if (snap.exists()) {
+            const cloud = snap.data();
+            appState = {
+              ...structuredClone(defaultData),
+              ...cloud,
+              texts: { ...defaultData.texts, ...(cloud.texts || {}) },
+              letters: { ...defaultData.letters, ...(cloud.letters || {}) }
+            };
+            localStorage.setItem("gj_diario_v3", JSON.stringify(appState));
+            renderAll();
+          } else {
+            persistState(true);
+          }
+        });
+      } else {
+        badge.classList.add("hidden");
+        badge.classList.remove("inline-flex");
+        label.textContent = "Conectar";
+        avatar.classList.add("hidden");
+        logoSvg.classList.remove("hidden");
+        if (unsubscribeSnapshot) {
+          unsubscribeSnapshot();
+          unsubscribeSnapshot = null;
+        }
+      }
+    });
+
+    window.handleGoogleAuthClick = async () => {
+      if (currentUser) {
+        if (confirm(`Conectado como ${currentUser.email}. ¿Deseas cerrar sesión de Google?`)) {
+          await signOut(auth);
+          showToast("Sesión de Google cerrada");
+        }
+      } else {
+        try {
+          await signInWithPopup(auth, provider);
+          showToast("¡Conectado con Google! Sincronizando recuerdos...");
+        } catch (err) {
+          console.error(err);
+          alert("No se pudo iniciar sesión con Google. Verifica que hayas activado Google en Firebase Authentication y autorizado este dominio.");
+        }
+      }
+    };
+
+    // Modo Edición de Textos
+    window.toggleTextEditMode = () => {
+      textEditMode = !textEditMode;
+      document.body.classList.toggle("editable-active", textEditMode);
+      const banner = document.getElementById("editModeBanner");
+      const btn = document.getElementById("toggleEditModeBtn");
+      const label = document.getElementById("editModeLabel");
+
+      banner.classList.toggle("hidden", !textEditMode);
+      if (textEditMode) {
+        btn.classList.add("bg-terracotta", "text-white");
+        btn.classList.remove("bg-sand", "text-ink");
+        label.textContent = "Listo";
+      } else {
+        btn.classList.remove("bg-terracotta", "text-white");
+        btn.classList.add("bg-sand", "text-ink");
+        label.textContent = "Editar Textos";
+        persistState();
+      }
+
+      document.querySelectorAll("[data-editable]").forEach((el) => {
+        el.contentEditable = textEditMode ? "true" : "false";
+        if (textEditMode) {
+          el.onblur = () => {
+            const key = el.getAttribute("data-editable");
+            appState.texts[key] = el.innerHTML;
+            persistState(true);
+          };
+        }
+      });
+    };
+
+    // Polaroids de portada
+    window.openHeroCardModal = (idx) => {
+      editingHeroIdx = idx;
+      const card = appState.heroCards[idx];
+      tempHeroImage = card.img;
+      document.getElementById("heroCardUrlInput").value = card.img.startsWith("data:") ? "" : card.img;
+      document.getElementById("heroCardTextInput").value = card.caption;
+      document.getElementById("heroCardFileInput").value = "";
+      document.getElementById("heroCardModal").classList.remove("hidden");
+    };
+
+    window.closeHeroCardModal = () => {
+      document.getElementById("heroCardModal").classList.add("hidden");
+    };
+
+    window.handleHeroFileUpload = async (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      tempHeroImage = await compressImageFile(file, 850, 0.75);
+      showToast("Foto cargada y optimizada");
+    };
+
+    window.saveHeroCardEdit = () => {
+      const urlVal = document.getElementById("heroCardUrlInput").value.trim();
+      const capVal = document.getElementById("heroCardTextInput").value.trim();
+      if (urlVal) tempHeroImage = urlVal;
+      appState.heroCards[editingHeroIdx] = {
+        img: tempHeroImage || appState.heroCards[editingHeroIdx].img,
+        caption: capVal || appState.heroCards[editingHeroIdx].caption
+      };
+      closeHeroCardModal();
+      renderAll();
+      persistState();
+    };
+
+    // Íconos de capítulos
+    window.cycleMilestoneIcon = (slot) => {
+      if (!appState.milestoneIcons) appState.milestoneIcons = [0, 1, 2];
+      appState.milestoneIcons[slot] = (appState.milestoneIcons[slot] + 1) % milestoneSvgBank.length;
+      renderAll();
+      persistState(true);
+    };
+
+    // Categorías
+    function renderCategoryFilterBar() {
+      const bar = document.getElementById("categoryFilterBar");
+      const allBtnClass = activeCategoryFilter === "all"
+        ? "bg-ink text-cream border-ink"
+        : "bg-white text-muted border-ink/15 hover:border-terracotta hover:text-ink";
+
+      let html = `<button onclick="setCategoryFilter('all')" class="shrink-0 px-4 py-2 rounded-full text-xs sm:text-sm font-medium border transition ${allBtnClass}">Todos (${appState.memories.length})</button>`;
+
+      appState.categories.forEach((cat) => {
+        const isSelected = activeCategoryFilter === cat.id;
+        const cls = isSelected
+          ? "bg-terracotta text-white border-terracotta shadow-xs"
+          : "bg-white text-muted border-ink/15 hover:border-terracotta hover:text-ink";
+        html += `<button onclick="setCategoryFilter('${cat.id}')" class="shrink-0 px-4 py-2 rounded-full text-xs sm:text-sm font-medium border transition ${cls}">${cat.emoji} ${cat.name}</button>`;
+      });
+
+      bar.innerHTML = html;
+    }
+
+    window.setCategoryFilter = (catId) => {
+      activeCategoryFilter = catId;
+      renderCategoryFilterBar();
+      renderMemories();
+    };
+
+    function renderModalCategoryPills() {
+      const wrap = document.getElementById("modalCategoryPills");
+      wrap.innerHTML = appState.categories.map((cat) => {
+        const active = selectedModalCategory === cat.id;
+        const cls = active
+          ? "bg-terracotta text-white border-terracotta shadow-xs"
+          : "bg-white text-ink border-ink/15 hover:border-terracotta";
+        return `<button type="button" onclick="selectModalCategory('${cat.id}')" class="px-3.5 py-1.5 rounded-full text-xs font-medium border transition ${cls}">${cat.emoji} ${cat.name}</button>`;
+      }).join("");
+    }
+
+    window.selectModalCategory = (catId) => {
+      selectedModalCategory = catId;
+      renderModalCategoryPills();
+    };
+
+    window.toggleNewCategoryBox = () => {
+      document.getElementById("newCategoryBox").classList.toggle("hidden");
+    };
+
+    window.addNewCategory = () => {
+      const emoji = document.getElementById("newCatEmoji").value.trim() || "✨";
+      const name = document.getElementById("newCatName").value.trim();
+      if (!name) return;
+      const id = "cat-" + Date.now();
+      appState.categories.push({ id, name, emoji });
+      selectedModalCategory = id;
+      document.getElementById("newCatName").value = "";
+      document.getElementById("newCategoryBox").classList.add("hidden");
+      renderModalCategoryPills();
+      renderCategoryFilterBar();
+      persistState(true);
+    };
+
+    // Calendario personalizado integrado
+    function formatSpanishDate(isoStr) {
+      if (!isoStr) return "";
+      const [y, m, d] = isoStr.split("-").map(Number);
+      const dateObj = new Date(y, m - 1, d);
+      return dateObj.toLocaleDateString("es-MX", { day: "numeric", month: "long", year: "numeric" });
+    }
+
+    function updateSelectedDateUI() {
+      document.getElementById("selectedDateDisplay").textContent = formatSpanishDate(selectedModalDate);
+    }
+
+    window.toggleCustomCalendar = () => {
+      const pop = document.getElementById("customCalendarPopover");
+      pop.classList.toggle("hidden");
+      if (!pop.classList.contains("hidden")) {
+        const [y, m] = selectedModalDate.split("-").map(Number);
+        calViewYear = y;
+        calViewMonth = m - 1;
+        renderCalendarDays();
+      }
+    };
+
+    window.changeCalMonth = (delta) => {
+      calViewMonth += delta;
+      if (calViewMonth < 0) {
+        calViewMonth = 11;
+        calViewYear--;
+      } else if (calViewMonth > 11) {
+        calViewMonth = 0;
+        calViewYear++;
+      }
+      renderCalendarDays();
+    };
+
+    function renderCalendarDays() {
+      const monthNames = ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre"];
+      document.getElementById("calMonthYearLabel").textContent = `${monthNames[calViewMonth]} ${calViewYear}`;
+
+      const firstDay = new Date(calViewYear, calViewMonth, 1).getDay();
+      const daysInMonth = new Date(calViewYear, calViewMonth + 1, 0).getDate();
+      const grid = document.getElementById("calDaysGrid");
+
+      let cells = "";
+      for (let i = 0; i < firstDay; i++) {
+        cells += `<div></div>`;
+      }
+      for (let day = 1; day <= daysInMonth; day++) {
+        const iso = `${calViewYear}-${String(calViewMonth + 1).padStart(2, "0")}-${String(day).padStart(2, "0")}`;
+        const isSelected = iso === selectedModalDate;
+        const cls = isSelected
+          ? "bg-terracotta text-white font-bold shadow-xs"
+          : "hover:bg-sand text-ink";
+        cells += `<button type="button" onclick="pickCalendarDate('${iso}')" class="w-8 h-8 mx-auto rounded-full flex items-center justify-center transition ${cls}">${day}</button>`;
+      }
+      grid.innerHTML = cells;
+    }
+
+    window.pickCalendarDate = (iso) => {
+      selectedModalDate = iso;
+      updateSelectedDateUI();
+      document.getElementById("customCalendarPopover").classList.add("hidden");
+    };
+
+    // Renderizado de recuerdos
+    window.renderMemories = () => {
+      const grid = document.getElementById("memoriesGrid");
+      const empty = document.getElementById("emptyState");
+      const query = (document.getElementById("searchInput").value || "").toLowerCase().trim();
+
+      const filtered = appState.memories.filter((m) => {
+        const matchesCat = activeCategoryFilter === "all" || m.category === activeCategoryFilter;
+        const matchesQuery = !query ||
+          m.title.toLowerCase().includes(query) ||
+          m.story.toLowerCase().includes(query) ||
+          formatSpanishDate(m.date).toLowerCase().includes(query);
+        return matchesCat && matchesQuery;
+      });
+
+      if (filtered.length === 0) {
+        grid.innerHTML = "";
+        empty.classList.remove("hidden");
+        return;
+      }
+
+      empty.classList.add("hidden");
+      grid.innerHTML = filtered.map((m) => {
+        const catObj = appState.categories.find((c) => c.id === m.category) || { emoji: "📸", name: "Recuerdo" };
+        return `
+          <article onclick="openDetailModal('${m.id}')" class="group bg-white rounded-3xl overflow-hidden border border-ink/10 shadow-sm hover:shadow-xl transition-all duration-300 cursor-pointer flex flex-col">
+            <div class="relative aspect-[4/3] overflow-hidden bg-sand">
+              <img src="${m.img}" alt="${m.title}" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" />
+              <span class="absolute top-3.5 left-3.5 px-3 py-1 rounded-full bg-cream/95 backdrop-blur-xs text-ink text-xs font-semibold shadow-xs">
+                ${catObj.emoji} ${catObj.name}
+              </span>
+            </div>
+            <div class="p-6 flex-1 flex flex-col">
+              <div class="flex items-center gap-1.5 text-xs text-muted mb-2">
+                <svg class="w-3.5 h-3.5 text-terracotta" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+                <span>${formatSpanishDate(m.date)}</span>
+              </div>
+              <h3 class="font-serif text-2xl font-bold text-ink group-hover:text-terracotta transition line-clamp-2">${m.title}</h3>
+              <p class="mt-2.5 text-sm text-muted line-clamp-3 leading-relaxed flex-1">${m.story}</p>
+              <div class="mt-5 pt-4 border-t border-ink/10 flex items-center justify-between text-xs font-semibold text-terracotta">
+                <span>Leer o editar página</span>
+                <span class="group-hover:translate-x-1 transition">→</span>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join("");
+    };
+
+    // Modal Nuevo / Editar Recuerdo
+    window.openNewEntryModal = (editObj = null) => {
+      document.getElementById("customCalendarPopover").classList.add("hidden");
+      document.getElementById("newCategoryBox").classList.add("hidden");
+      document.getElementById("entryFileInput").value = "";
+
+      if (editObj) {
+        document.getElementById("entryModalHeading").textContent = "Editar Recuerdo";
+        document.getElementById("entryId").value = editObj.id;
+        document.getElementById("entryTitleInput").value = editObj.title;
+        document.getElementById("entryStoryInput").value = editObj.story;
+        document.getElementById("entryUrlInput").value = editObj.img.startsWith("data:") ? "" : editObj.img;
+        tempEntryImage = editObj.img;
+        selectedModalDate = editObj.date;
+        selectedModalCategory = editObj.category;
+        document.getElementById("entryPreviewImg").src = editObj.img;
+        document.getElementById("entryPreviewWrap").classList.remove("hidden");
+      } else {
+        document.getElementById("entryModalHeading").textContent = "Nuevo Recuerdo";
+        document.getElementById("entryId").value = "";
+        document.getElementById("entryForm").reset();
+        tempEntryImage = "";
+        selectedModalDate = new Date().toISOString().split("T")[0];
+        selectedModalCategory = appState.categories[0]?.id || "nosotros";
+        document.getElementById("entryPreviewWrap").classList.add("hidden");
+      }
+
+      updateSelectedDateUI();
+      renderModalCategoryPills();
+      document.getElementById("entryModal").classList.remove("hidden");
+    };
+
+    window.closeEntryModal = () => {
+      document.getElementById("entryModal").classList.add("hidden");
+    };
+
+    window.handleEntryFileUpload = async (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      tempEntryImage = await compressImageFile(file, 950, 0.74);
+      document.getElementById("entryPreviewImg").src = tempEntryImage;
+      document.getElementById("entryPreviewWrap").classList.remove("hidden");
+      showToast("Fotografía lista para guardar");
+    };
+
+    window.previewEntryUrl = (val) => {
+      if (val.trim()) {
+        tempEntryImage = val.trim();
+        document.getElementById("entryPreviewImg").src = tempEntryImage;
+        document.getElementById("entryPreviewWrap").classList.remove("hidden");
+      }
+    };
+
+    window.saveMemoryEntry = (e) => {
+      e.preventDefault();
+      const id = document.getElementById("entryId").value;
+      const title = document.getElementById("entryTitleInput").value.trim();
+      const story = document.getElementById("entryStoryInput").value.trim();
+      const urlInput = document.getElementById("entryUrlInput").value.trim();
+      const finalImg = urlInput || tempEntryImage || "https://images.unsplash.com/photo-1516589178581-6cd7833ae3b2?auto=format&fit=crop&w=900&q=80";
+
+      if (id) {
+        const idx = appState.memories.findIndex((m) => m.id === id);
+        if (idx !== -1) {
+          appState.memories[idx] = {
+            ...appState.memories[idx],
+            title,
+            story,
+            date: selectedModalDate,
+            category: selectedModalCategory,
+            img: finalImg
+          };
+        }
+      } else {
+        appState.memories.unshift({
+          id: "mem-" + Date.now(),
+          title,
+          story,
+          date: selectedModalDate,
+          category: selectedModalCategory,
+          img: finalImg
+        });
+      }
+
+      closeEntryModal();
+      renderCategoryFilterBar();
+      renderMemories();
+      persistState();
+    };
+
+    // Modal Detalle / Edición de entrada
+    window.openDetailModal = (id) => {
+      const mem = appState.memories.find((m) => m.id === id);
+      if (!mem) return;
+      const catObj = appState.categories.find((c) => c.id === mem.category) || { emoji: "📸", name: "Recuerdo" };
+
+      document.getElementById("detailImg").src = mem.img;
+      document.getElementById("detailCatBadge").textContent = `${catObj.emoji} ${catObj.name}`;
+      document.getElementById("detailDate").textContent = formatSpanishDate(mem.date);
+      document.getElementById("detailTitle").textContent = mem.title;
+      document.getElementById("detailStory").textContent = mem.story;
+
+      document.getElementById("editMemoryBtn").onclick = () => {
+        closeDetailModal();
+        openNewEntryModal(mem);
+      };
+
+      document.getElementById("deleteMemoryBtn").onclick = () => {
+        if (confirm("¿Seguro que deseas eliminar este recuerdo?")) {
+          appState.memories = appState.memories.filter((m) => m.id !== id);
+          closeDetailModal();
+          renderCategoryFilterBar();
+          renderMemories();
+          persistState();
+        }
+      };
+
+      document.getElementById("detailModal").classList.remove("hidden");
+    };
+
+    window.closeDetailModal = () => {
+      document.getElementById("detailModal").classList.add("hidden");
+    };
+
+    // Guardar cartas
+    window.saveLetters = () => {
+      appState.letters.guillermo = document.getElementById("letterGuillermo").value;
+      appState.letters.joselyn = document.getElementById("letterJoselyn").value;
+      persistState();
+    };
+
+    // Toast
+    function showToast(msg) {
+      const t = document.getElementById("toast");
+      t.textContent = msg;
+      t.classList.remove("translate-y-20", "opacity-0");
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => {
+        t.classList.add("translate-y-20", "opacity-0");
+      }, 2800);
+    }
+
+    // Inicializar vista
+    renderAll();
+  </script>
+</body>
+</html>
